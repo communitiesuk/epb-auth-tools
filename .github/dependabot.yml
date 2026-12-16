@@ -4,6 +4,15 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: [ "*" ]
+        exclude-patterns:
+          - "rubocop*"
+        update-types: [ "minor", "patch" ]
+    allow:
+      - dependency-type: all   # includes direct and indirect dependencies
 
   - package-ecosystem: 'github-actions'
     directory: '/'
